@@ -19,18 +19,18 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 
 ## Decision 3
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:**The token holds only the user id. The server loads the user and checks the role each time.
+- **Rejected and why:**Putting the role inside the token, which is faster but would keep an old role until the token expires.
+- **Trade-off:** One extra database lookup per request.
 
-## Decision 4
+## Decision 4 
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:**No delete route for courses
+- **Rejected:**Old archived courses stay in the database forever.
+- **Why:**The brief says archiving must keep lessons and enrollment history. With no delete route, data can't be lost by mistake.
 
 ## Decision 5
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:**The activity log is protected twice.No route edits or deletes log entries, and the log model itself refuses update and delete operations.
+- **Rejected:**Relying on "no route exists" alone. A bug in my own code could still change history.
+- **Why:**Someone with direct database access could still change entries. A real system would give the app's database user insert and read permissions only.
