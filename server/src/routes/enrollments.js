@@ -83,6 +83,7 @@ router.get("/mine", requireRole("learner"), async (req, res) => {
       progress: e.progress,
       lessonsDone: countDone(e, ids),
       lessonsTotal: ids ? ids.size : 0,
+       completedLessonIds: e.completedLessons.map(String),
       lastProgressAt: e.lastProgressAt,
       completedAt: e.completedAt,
       enrolledAt: e.createdAt,
