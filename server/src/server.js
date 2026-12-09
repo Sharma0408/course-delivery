@@ -16,6 +16,8 @@ app.use("/api/courses/:courseId/lessons", require("./routes/lessons"));
 app.use("/api/courses", require("./routes/courses"));
 app.use("/api/courses", require("./routes/courses"));
 app.use("/api/enrollments", require("./routes/enrollments"));
+app.use("/api/alerts", require("./routes/alerts")); 
+app.use("/api/dashboard", require("./routes/dashboard"));
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
