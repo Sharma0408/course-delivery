@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api, { errorMessage } from "../api";
 import { formatDate, PROGRESS_LABEL } from "../format";
-
 export default function MyCourses() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
@@ -46,3 +45,4 @@ export default function MyCourses() {
     </div>
   );
 }
+

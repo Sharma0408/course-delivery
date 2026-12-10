@@ -7,7 +7,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // On page load, use the saved token to find out who is logged in
   useEffect(() => {
     if (!localStorage.getItem("token")) {
       setLoading(false);

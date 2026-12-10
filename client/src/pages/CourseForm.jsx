@@ -34,7 +34,6 @@ export default function CourseForm() {
       setBusy(false);
     }
   }
-
   return (
     <div className="card narrow">
       <h1>{id ? "Edit course" : "New course"}</h1>

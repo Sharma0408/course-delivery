@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import api, { errorMessage } from "../api";
 import { PROGRESS_LABEL } from "../format";
-
 export default function Lessons({ course, isInstructor, reloadKey, onChange }) {
   const courseId = course._id;
   const frozen = course.status === "archived";

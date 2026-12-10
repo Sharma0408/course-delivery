@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import api from "../api";
 import { useAuth } from "../AuthContext";
-
 export default function Nav() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -16,13 +15,11 @@ export default function Nav() {
       .then((res) => setAlertCount(res.data.count))
       .catch(() => {});
   }, [user]);
-
   
   useEffect(() => {
     loadCount();
   }, [loadCount, location.pathname]);
 
- 
   useEffect(() => {
     window.addEventListener("alerts-changed", loadCount);
     return () => window.removeEventListener("alerts-changed", loadCount);
@@ -65,3 +62,5 @@ export default function Nav() {
     </header>
   );
 }
+
+

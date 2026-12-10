@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { errorMessage } from "../api";
-
 export default function Login() {
   const { user, login, register } = useAuth();
   const navigate = useNavigate();
@@ -74,3 +73,4 @@ export default function Login() {
     </div>
   );
 }
+

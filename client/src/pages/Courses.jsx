@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api, { errorMessage } from "../api";
 import { useAuth } from "../AuthContext";
-
 const LIMIT = 8;
 const SORTS = [
   { value: "createdAt:desc", label: "Newest first" },
@@ -107,7 +106,7 @@ export default function Courses() {
       </div>
 
       {error && <p className="error">{error}</p>}
-      {!data && !error && <p>Loading…</p>}
+      {!data && !error && <p>....Loading....</p>}
 
       {data && (
         <>
@@ -153,3 +152,4 @@ export default function Courses() {
     </div>
   );
 }
+
