@@ -11,7 +11,7 @@ Fill this in and commit it. This is the first file we open.
 
 - The server runs on a free plan and **goes to sleep when nobody uses it**. The first request after a quiet period can take a minute or more. If the first login looks stuck, please wait and try again. It is not broken.
 - The demo data is already loaded. It has a total of 8 courses (published, draft and archived), 3 instructors and 12 learners, with enrollments in every progress state.
--3 learners in the demo data have gone quiet for more than 14 days, so the **Alerts** page and the red number in the navigation bar show something. One more quiet learner has an alert that was already dismissed, so it stays hidden.
+- 3 learners in the demo data have gone quiet for more than 14 days, so the **Alerts** page and the red number in the navigation bar show something. One more quiet learner has an alert that was already dismissed, so it stays hidden.
 - Anyone can create a learner account from the login page. Instructor accounts can only be created by a script, so use the demo instructor below.
 
 
