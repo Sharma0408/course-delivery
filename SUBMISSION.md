@@ -23,6 +23,8 @@ Fill this in and commit it. This is the first file we open.
 | Instructor (second) | instructor2@example.com | Demo@12345 |
 | Learner | learner@example.com | Demo@12345 |
 
+**There are more in seed.js**
+
 ## Stack
 
 | Layer | What you used | Why |
