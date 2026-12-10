@@ -101,3 +101,24 @@ MongoDB has no foreign keys, so references are checked in code.
 - The inactivity alert query scans enrollments, so it needs an index on (progress, lastProgressAt).
 - Text search on title and description would need a proper text index or a search service.
 - enrollmentCount could drift out of sync if two enrolments happen at the same moment.
+
+
+## Notes added while building
+- activitylogs: `details` holds different shapes depending on the type: from/to values for edits, `{lesson: "added", title}` for lesson changes, and `{text}` for comments.
+- lessons: the index on (course, position) is not unique, on purpose (see decisions.md, entry 13).
+- activitylogs has no updatedAt field, because entries never change.
+
+- enrollments also stores `enrolledBy` (a reference to users), so we know whether the learner enrolled themselves or an instructor did.
+- `completedLessons` can include ids of lessons removed later. Counts only include lessons that still exist.
+- `lastProgressAt` is empty until the learner completes a lesson. Enrolling doesn't count as progress.
+
+- The course list: search uses a pattern match and sorting uses a case-insensitive collation, so queries scan the whole courses collection. First fix: a proper search index (Atlas Search) and indexes built with the same collation.
+- `skip`-based paging gets slow on deep pages; switch to cursor paging if lists grow very large.
+
+- Bulk enrolment inserts one address at a time. At 100x, the list cap would need to go up and the work would move to a background job.
+- The CSV export builds the whole file in memory. For courses with many thousands of learners it should stream the rows.
+
+- alertdismissals also stores `dismissedBy` (the instructor), and it has a unique index on (learner, course). Dismissing again just updates `dismissedAt`.
+- Alerts are not stored anywhere. They are worked out from `enrollments.lastProgressAt` and `alertdismissals.dismissedAt` each time. At 100x, the first fix is the index on (progress, lastProgressAt) that is already there, and then a cached count for the badge.
+
+- The dashboard scans the enrollments collection on each load. At 100x, the first fix is caching the result for a minute or two, and the second is a daily summary collection.
