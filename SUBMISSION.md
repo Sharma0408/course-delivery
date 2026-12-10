@@ -4,8 +4,8 @@ Fill this in and commit it. This is the first file we open.
 
 ## Links
 
-- **GitHub repository:** <[public repo UR](https://github.com/Sharma0408/course-delivery.git)L>
-- **Live application:** <[deployed URL](https://course-delivery-pxg9.vercel.app)>
+- **GitHub repository:** https://github.com/Sharma0408/course-delivery.git
+- **Live application:** https://course-delivery-pxg9.vercel.app
 
 ## Notes for the reviewer
 
