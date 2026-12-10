@@ -5,7 +5,7 @@ Fill this in and commit it. This is the first file we open.
 ## Links
 
 - **GitHub repository:** <public repo URL>
-- **Live application:** <[deployed URL](https://course-delivery-pxg9.vercel.app)>
+- **Live application:** <deployed URL>
 
 ## Notes for the reviewer
 
