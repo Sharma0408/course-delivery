@@ -67,6 +67,6 @@ About 15 hours:
 
 ## What are you least happy with in this codebase, and why?
 - **The dashboard and the alerts list read through all enrollments every time.** That is fine for this amount of data, but it would get slow with much more.
-**The login token is kept in the browser's local storage.** It is easy to use across two websites, but a cookie would be safer.
-**A change and its log entry are saved in two separate steps.** If the second step failed, there would be a change with no log entry.
-**No automated tests.** I checked every route by hand, which is slow and easy to forget to repeat after a change.
+-**The login token is kept in the browser's local storage.** It is easy to use across two websites, but a cookie would be safer.
+-**A change and its log entry are saved in two separate steps.** If the second step failed, there would be a change with no log entry.
+-**No automated tests.** I checked every route by hand, which is slow and easy to forget to repeat after a change.
