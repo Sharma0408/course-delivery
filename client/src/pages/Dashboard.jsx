@@ -66,7 +66,7 @@ export default function Dashboard() {
 
       <h2>Completions per week</h2>
       <p className="muted">Last 8 weeks, weeks start on Monday. The last bar is this week so far.</p>
-      <div className="card"><Bar data={chartData} options={chartOptions} /></div>
+      <div className="card"><p>Chart test</p></div>
 
       <h2>Enrollments by progress</h2>
       <p>

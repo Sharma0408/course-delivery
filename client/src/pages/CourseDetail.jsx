@@ -5,6 +5,7 @@ import { useAuth } from "../AuthContext";
 import Lessons from "../components/Lessons";
 import Enrollments from "../components/Enrollments";
 import Activity from "../components/Activity";
+
 export default function CourseDetail() {
   const { id } = useParams();
   const { user } = useAuth();
